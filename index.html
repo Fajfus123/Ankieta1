@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Ankieta </title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background-color: #ffb6c1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    h1 {
+        color: #b30059;
+        font-size: 40px;
+        margin-bottom: 20px;
+    }
+
+    .roses {
+        font-size: 100px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #start {
+        background-color: #ff4d88;
+        color: white;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    #yes {
+        background-color: #ff4d88;
+        color: white;
+        font-size: 22px;
+    }
+
+    #no {
+        background-color: #fff;
+        color: #b30059;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="startScreen">
+    <h1>ANKIETA 📝</h1>
+    <button id="start">Udziel odpowiedzi</button>
+</div>
+
+<div class="container" id="questionScreen" style="display:none;">
+    <h1>Czy zostaniesz moją walentynką? 💘</h1>
+    <div class="roses">🌹🌹🌹</div>
+
+    <div class="buttons">
+        <button id="yes">TAK</button>
+        <button id="no">NIE</button>
+    </div>
+</div>
+
+<script>
+    const startBtn = document.getElementById("start");
+    const startScreen = document.getElementById("startScreen");
+    const questionScreen = document.getElementById("questionScreen");
+
+    startBtn.addEventListener("click", () => {
+        startScreen.style.display = "none";
+        questionScreen.style.display = "block";
+    });
+
+    const noTexts = [
+        "jesteś pewna?",
+        "na pewno?",
+        "złamiesz moje serce 💔",
+        "proszęee 🥺",
+        "nie rób mi tego 😭",
+        "ostatnia szansa",
+        "nie ma opcji nie 😈"
+    ];
+
+    let clickCount = 0;
+    let yesSize = 22;
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    noBtn.addEventListener("click", () => {
+        if (clickCount < noTexts.length) {
+            noBtn.textContent = noTexts[clickCount];
+        }
+        yesSize += 10;
+        yesBtn.style.fontSize = yesSize + "px";
+        clickCount++;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                flex-direction:column;
+                background-color:#ffb6c1;
+                font-family:Arial;
+                text-align:center;
+            ">
+                <h1 style="font-size:50px;color:#b30059;margin-bottom:30px;">
+                    Tak myślałem 💖
+                </h1>
+
+                <div style="font-size:80px; line-height:1.2;">
+                    🌹🌹🌹&nbsp;&nbsp;🌹🌹🌹<br>
+                    🌹🌹❤️❤️❤️🌹🌹<br>
+                    🌹❤️❤️❤️❤️❤️🌹<br>
+                    🌹🌹❤️❤️❤️🌹🌹<br>
+                    🌹🌹🌹&nbsp;&nbsp;🌹🌹🌹
+                </div>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
